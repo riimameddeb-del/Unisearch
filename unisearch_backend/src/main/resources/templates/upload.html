@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un document - UniSearch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="card">
+    <h1>Ajouter un document PDF</h1>
+    <p class="ok" th:if="${success}" th:text="${success}"></p>
+    <p class="err" th:if="${error}" th:text="${error}"></p>
+    <form class="stack" th:action="@{/upload}" method="post" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="Titre" required>
+        <textarea name="description" placeholder="Description"></textarea>
+        <input type="file" name="file" accept=".pdf,application/pdf" required>
+        <button type="submit">Ajouter le document</button>
+    </form>
+</main>
+</body>
+</html>

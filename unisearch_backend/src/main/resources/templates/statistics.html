@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques - UniSearch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main>
+    <h1>Statistiques d'indexation</h1>
+    <div class="card">Documents : <strong th:text="${stats.totalDocuments()}"></strong></div>
+    <div class="card">Documents indexés : <strong th:text="${stats.indexedDocuments()}"></strong></div>
+    <div class="card">Termes uniques : <strong th:text="${stats.uniqueTerms()}"></strong></div>
+    <div class="card">Postings : <strong th:text="${stats.totalPostings()}"></strong></div>
+</main>
+</body>
+</html>

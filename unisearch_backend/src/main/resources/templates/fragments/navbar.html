@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar">
+    <a class="brand" th:href="@{/}">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#1e3a8a"/>
+            <circle cx="21" cy="21" r="10" fill="none" stroke="white" stroke-width="4"/>
+            <path d="M29 29l9 9" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+            <path d="M17 19h8M17 24h6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Uni<b>Search</b></span>
+    </a>
+    <a th:href="@{/search}">Recherche</a>
+    <a th:href="@{/upload}" sec:authorize="hasAnyRole('TEACHER','ADMIN')">Ajouter</a>
+    <a th:href="@{/statistics}" sec:authorize="hasAnyRole('TEACHER','ADMIN')">Statistiques</a>
+    <a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">Administration</a>
+    <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+        <button type="submit">Déconnexion</button>
+    </form>
+</nav>
+</body>
+</html>

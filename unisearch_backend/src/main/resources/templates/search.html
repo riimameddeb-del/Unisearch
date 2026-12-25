@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche - UniSearch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main>
+    <h1>Rechercher un document</h1>
+
+    <form class="search" th:action="@{/search}" method="get">
+        <input type="text" name="query" th:value="${query}"
+               placeholder="Ex. : database index" required>
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <p th:if="${results != null}">
+        <span th:text="${#lists.size(results)}"></span> résultat(s)
+    </p>
+    <p th:if="${results != null and #lists.isEmpty(results)}">Aucun document trouvé.</p>
+
+    <div class="card" th:each="document : ${results}">
+        <h3 th:text="${document.title}"></h3>
+        <p th:text="${document.description}"></p>
+        <p class="score">
+            Score : <span th:text="${#numbers.formatDecimal(document.score, 1, 3)}"></span>
+        </p>
+        <a class="btn" th:href="@{/download/{id}(id=${document.id})}">Télécharger le PDF</a>
+    </div>
+</main>
+</body>
+</html>

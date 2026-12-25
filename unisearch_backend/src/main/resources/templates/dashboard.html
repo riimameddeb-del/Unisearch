@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - UniSearch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="card">
+    <h1>Bienvenue</h1>
+    <p>Utilisez le menu pour accéder aux fonctionnalités.</p>
+    <a class="btn" th:href="@{/search}">Rechercher un document</a>
+</main>
+</body>
+</html>

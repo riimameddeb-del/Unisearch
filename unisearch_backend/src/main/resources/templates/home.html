@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniSearch - Accueil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="card">
+    <h1>Bienvenue sur UniSearch</h1>
+    <p>Recherchez des documents pédagogiques en anglais, classés par pertinence.</p>
+    <p sec:authorize="!isAuthenticated()">
+        <a class="btn" th:href="@{/login}">Se connecter</a>
+        <a th:href="@{/register}">Créer un compte</a>
+    </p>
+    <a class="btn" th:href="@{/search}" sec:authorize="isAuthenticated()">Rechercher</a>
+</main>
+</body>
+</html>

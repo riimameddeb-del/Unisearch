@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - UniSearch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main>
+    <h1>Gestion des documents</h1>
+    <div class="card ok" th:if="${success}" th:text="${success}"></div>
+    <div class="card err" th:if="${error}" th:text="${error}"></div>
+    <div class="card" th:if="${#lists.isEmpty(documents)}">Aucun document.</div>
+
+    <div class="card" th:each="doc : ${documents}">
+        <h3 th:text="${doc.title}"></h3>
+        <p th:text="${doc.description}"></p>
+        <div class="search">
+            <form th:action="@{/admin/documents/{id}/reindex(id=${doc.id})}" method="post">
+                <button type="submit">Réindexer</button>
+            </form>
+            <form th:action="@{/admin/documents/{id}/delete(id=${doc.id})}" method="post"
+                  onsubmit="return confirm('Supprimer ce document ?')">
+                <button type="submit">Supprimer</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

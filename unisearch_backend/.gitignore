@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.venv/
+__pycache__/
+uploads/
+.env
+/*.sql
+*.zip
