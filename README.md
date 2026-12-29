@@ -83,8 +83,6 @@ Unisearch/
 
 ## Équipe
 
-Projet réalisé par **Hana Bougacha**, **Intissar Rezgui**, **Rima Meddeb** et **Yassmine Kachroud** (groupe LIM3A).
+Projet réalisé par **Hana Bougacha**, **Intissar Rezgui**, **Rima Meddeb** et **Yassmine Kachroud**.
 
-## Licence
 
-Projet universitaire.
