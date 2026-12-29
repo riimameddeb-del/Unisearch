@@ -2,7 +2,7 @@
 
 **University Information Retrieval System**
 
-Projet universitaire réalisé **en équipe de 4** (Licence Informatique et Multimédia, SESAME, module *Techniques d'indexation et de référencement*).
+Projet universitaire réalisé **en équipe de 4** .
 Dépôt d'origine de l'équipe : [hanabougacha315-afk/Unisearch](https://github.com/hanabougacha315-afk/Unisearch)
 
 UniSearch est une application Web de recherche documentaire universitaire permettant de retrouver des documents PDF en anglais (cours, TD, TP, examens) à partir de mots-clés.
